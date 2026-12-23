@@ -84,6 +84,12 @@ dd { margin: 0; }
 footer { padding-block: clamp(3rem, 7vw, 5rem); }
 .mail { display: inline-block; margin-top: 1.5rem; font-weight: 700; font-size: clamp(1rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
 
+.resume-top { padding-block: 2.5rem; }
+.resume-top h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+.resume-top .links { margin-top: 1.25rem; }
+.sheet { display: block; max-width: 52rem; margin: 2.5rem auto; border: 1px solid var(--line); }
+.sheet img { display: block; width: 100%; height: auto; }
+
 @media (max-width: 44rem) {
   .two { grid-template-columns: 1fr; }
   .bar { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; margin-bottom: 1.4rem; }
