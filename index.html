@@ -12,132 +12,135 @@
 <meta property="og:image" content="https://hashimksh.github.io/card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
 
-<div class="sign">
-  <header class="wrap top">
-    <nav aria-label="Main">
-      <a href="#capstone">Capstone</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header class="top">
+  <a class="name" href="./">Hashim Kshim</a>
+  <nav aria-label="Main">
+    <a href="#capstone">Capstone</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="strong" href="resume/">Resume</a>
+  </nav>
+</header>
 
-  <section class="wrap hero" id="main">
-    <h1>Hashim Kshim</h1>
-    <p>I build and test networks. I'm a fourth-year Network Technology student at Carleton University in Ottawa. Right now I'm testing a 5G network that keeps train safety messages moving when everyone else is streaming video.</p>
-    <div class="links">
-      <a class="button" href="resume/">View resume</a>
-      <a href="https://linkedin.com/in/Hashim-Kshim">LinkedIn</a>
-      <a href="https://github.com/HashimKsh">GitHub</a>
-    </div>
-  </section>
-</div>
-
-<main>
-  <section class="wrap" id="capstone">
-    <h2>5G network slicing capstone</h2>
-    <p class="lead">Three services share one link at a train station: passenger video, train signalling and operator management. We flooded the video service and timed how long safety messages took to get through.</p>
-
-    <figure class="bars">
-      <div class="bar">
-        <span class="label">Everyone in one queue</span>
-        <span class="track"><span class="fill slow"></span></span>
-        <strong>56.8 ms</strong>
+<main id="main">
+  <div class="hero">
+    <section class="tile intro">
+      <h1>Hashim Kshim</h1>
+      <p class="lead">I build and test networks. I'm a fourth-year Network Technology student at Carleton University in Ottawa.</p>
+      <p class="muted">I'm looking for student and entry-level roles in networking, cybersecurity and IT infrastructure.</p>
+      <div class="buttons">
+        <a class="button" href="resume/">View resume</a>
+        <a class="button soft" href="#contact">Contact me</a>
       </div>
-      <div class="bar">
-        <span class="label">A queue for each service</span>
-        <span class="track"><span class="fill fast"></span></span>
-        <strong>0.52 ms</strong>
-      </div>
-      <figcaption>Median round-trip time for the safety service during the flood, on a 45 Mbit/s link. Bars are to scale.</figcaption>
-    </figure>
+    </section>
 
-    <div class="two">
-      <div>
-        <h3>My part</h3>
-        <p>I'm responsible for the simulated radio network and performance testing on a team of five. I also looked into how the design would handle moving devices, and I build our presentation slides.</p>
-      </div>
-      <div>
-        <h3>What else we found</h3>
-        <p>Packet loss on the safety service fell from 0.22% to under 0.001%. A smarter shared queue does most of that work, and separate queues add a little more.</p>
-      </div>
-    </div>
-    <p class="note">Built with Free5GC, UERANSIM, Containerlab and Linux. Supervised by Prof. Ashraf Matrawy. In progress until April 2027. The radio is simulated, so these results do not cover real wireless conditions.</p>
-  </section>
+    <section class="tile capstone" id="capstone">
+      <h2>5G network slicing capstone</h2>
+      <p>Three services share one link in a 5G network modelled on Ottawa's O-Train: passenger video, train signalling and operator management. We flooded the video service and timed the safety messages.</p>
+      <div class="bar"><span>Everyone in one queue</span><strong>56.8 ms</strong><i><b class="slow"></b></i></div>
+      <div class="bar"><span>A queue for each service</span><strong>0.52 ms</strong><i><b class="fast"></b></i></div>
+      <p>On a team of five, I'm responsible for the simulated radio network and performance testing, and I build our slides.</p>
+      <p class="note">Median round trip on a 45 Mbit/s link. A smarter shared queue gives most of the gain; separate queues add a little more. The radio is simulated. In progress until April 2027.</p>
+      <ul class="tags"><li>Free5GC</li><li>UERANSIM</li><li>Containerlab</li><li>Linux</li></ul>
+    </section>
+  </div>
 
-  <section class="board" id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <p class="lead">Course projects and labs. Open one to see what I did.</p>
-
-      <details>
-        <summary><span class="when">Dec 2026</span><span class="what">Software-defined networking</span><span class="result">8 of 8 cases passed</span></summary>
-        <div class="body"><p>I wrote the forwarding rules that decide which of three receivers get a copy of each packet, across two switches. An OpenDaylight controller installed them, and every combination reached the right receivers.</p><p class="tools">OpenFlow, OpenDaylight, Mininet, Python</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Dec 2026</span><span class="what">Firewall and SSH tunnels</span><span class="result">3 tunnels traced</span></summary>
-        <div class="body"><p>In an isolated lab, I blocked websites with iptables, then tested how port forwarding, a SOCKS5 proxy and an SSH VPN get around those rules. Packet captures showed why: the firewall only saw SSH.</p><p class="tools">iptables, SSH, tcpdump, Docker</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Nov 2026</span><span class="what">Intrusion detection</span><span class="result">95.6% accuracy</span></summary>
-        <div class="body"><p>I trained a small neural network on 2.9 million network flows to recognize attacks. Then I attacked the model itself, and accuracy on a smaller test set dropped from 78% to 27%.</p><p>The high score has a catch: the data is mostly attack traffic, and the model missed all of the few normal records. Balancing the data is the first thing I would change.</p><p class="tools">Python, TensorFlow, scikit-learn</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Nov 2026</span><span class="what">Caching gateway</span><span class="result">35.6% faster</span></summary>
-        <div class="body"><p>I built a gateway that sits between clients and three file servers and keeps the two most recently used files. Sixteen test downloads went from 56.2 to 36.2 seconds, with every file checked by hash.</p><p class="tools">Python, TCP sockets</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Oct 2026</span><span class="what">Encrypted messaging</span><span class="result">Signed and encrypted</span></summary>
-        <div class="body"><p>A client signs a message, encrypts it with a fresh key, and sends it to a server that checks who it came from.</p><p class="tools">Python, RSA-2048, AES-256-GCM</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Oct 2026</span><span class="what">Router queue simulation</span><span class="result">100,000 packets</span></summary>
-        <div class="body"><p>With two classmates, I simulated a router at four speeds. Average queue delay went from 0.2 seconds to 70.7 seconds once packets arrived as fast as the router could send them.</p><p class="tools">Python, NumPy, Matplotlib</p></div>
-      </details>
-      <details>
-        <summary><span class="when">Winter 2026</span><span class="what">Embedded countdown timer</span><span class="result">Register-level C</span></summary>
-        <div class="body"><p>A two-person build on an Arduino Uno with an LCD, buttons and a buzzer, using hardware timers and interrupts. When a part failed, we showed the final version in simulation.</p><p class="tools">C, ATmega328P</p></div>
-      </details>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid three">
+      <article class="tile">
+        <h3>Software-defined networking</h3>
+        <p class="result">8 of 8 cases passed</p>
+        <p>I wrote the forwarding rules that decide which of three receivers get each packet, across two switches.</p>
+        <ul class="tags"><li>OpenFlow</li><li>OpenDaylight</li><li>Mininet</li><li>Python</li></ul>
+      </article>
+      <article class="tile">
+        <h3>Firewall and SSH tunnels</h3>
+        <p class="result">3 tunnels traced</p>
+        <p>I blocked sites with iptables, then traced how port forwarding, SOCKS5 and an SSH VPN get around the rules.</p>
+        <ul class="tags"><li>iptables</li><li>SSH</li><li>tcpdump</li><li>Docker</li></ul>
+      </article>
+      <article class="tile">
+        <h3>Intrusion detection</h3>
+        <p class="result">95.6% accuracy</p>
+        <p>A small neural network trained on 2.9 million flows. The data is mostly attack traffic, and it missed every normal record.</p>
+        <ul class="tags"><li>Python</li><li>TensorFlow</li><li>scikit-learn</li></ul>
+      </article>
+      <article class="tile">
+        <h3>Caching gateway</h3>
+        <p class="result">35.6% faster</p>
+        <p>A gateway that keeps the two most recent files. Sixteen test downloads went from 56.2 to 36.2 seconds.</p>
+        <ul class="tags"><li>Python</li><li>TCP sockets</li></ul>
+      </article>
+      <article class="tile">
+        <h3>Encrypted messaging</h3>
+        <p class="result">Signed and encrypted</p>
+        <p>A client signs each message and encrypts it with a fresh key. The server checks who sent it.</p>
+        <ul class="tags"><li>Python</li><li>RSA-2048</li><li>AES-256-GCM</li></ul>
+      </article>
+      <article class="tile">
+        <h3>Router queue simulation</h3>
+        <p class="result">100,000 packets</p>
+        <p>Average delay went from 0.2 to 70.7 seconds as packets arrived as fast as the router could send them.</p>
+        <ul class="tags"><li>Python</li><li>NumPy</li><li>Matplotlib</li></ul>
+      </article>
     </div>
   </section>
 
-  <section class="wrap" id="experience">
+  <section id="experience">
     <h2>Experience and education</h2>
-    <div class="two">
-      <div>
+    <div class="grid pair">
+      <article class="tile">
         <h3>Aircraft Ambassador, Swissport</h3>
-        <p class="meta">Ottawa International Airport, January 2025 to present</p>
-        <p>I inspect aircraft between flights, coordinate with ground crews by radio, and follow strict safety procedures on tight turnaround times. I do this part-time alongside my degree.</p>
-      </div>
-      <div>
+        <p class="muted">Ottawa International Airport, January 2025 to present</p>
+        <p>I inspect aircraft between flights, coordinate with ground crews by radio, and follow strict safety procedures on tight turnarounds, part-time alongside my degree.</p>
+      </article>
+      <article class="tile">
         <h3>Carleton University</h3>
-        <p class="meta">B.IT. Network Technology, expected April 2028</p>
-        <p>A joint program with Algonquin College. Courses include network security, networked applications, network simulation, DevOps and databases.</p>
-        <p>I also completed the Cisco Networking Academy course CCNA: Enterprise Networking, Security, and Automation.</p>
-      </div>
+        <p class="muted">B.IT. Network Technology, expected April 2028</p>
+        <p>Joint program with Algonquin College. Courses include network security, networked applications, network simulation, DevOps and databases.</p>
+        <p>Also completed: CCNA: Enterprise Networking, Security, and Automation, a Cisco Networking Academy course.</p>
+      </article>
     </div>
-    <h3>What I work with</h3>
-    <dl>
+    <dl class="tile">
       <div><dt>Networking</dt><dd>TCP/IP, OSPF, BGP, MPLS, VLANs, NAT, ACLs, DHCP, DNS</dd></div>
       <div><dt>Systems</dt><dd>Linux, Windows, Docker, VMware, iptables, SSH</dd></div>
       <div><dt>Programming</dt><dd>Python, Java, C/C++, SQL</dd></div>
       <div><dt>Tools</dt><dd>Wireshark, tcpdump, Git, GNS3, Cisco Packet Tracer</dd></div>
     </dl>
   </section>
+
+  <section class="about" id="about">
+    <div class="tile sport">
+      <h2>Soccer and basketball</h2>
+      <p>Away from the lab I'm usually on a soccer pitch or a basketball court. I was also an assistant soccer coach with OTFC from 2022 to 2024.</p>
+    </div>
+    <img class="court" src="images/court.jpg" width="720" height="720" loading="lazy" alt="Taking a jump shot on an outdoor basketball court at dusk">
+    <img src="images/cove.jpg" width="720" height="720" loading="lazy" alt="A rocky cove with sailboats at anchor">
+  </section>
 </main>
 
-<footer class="sign" id="contact">
-  <div class="wrap">
+<footer class="tile" id="contact">
+  <div>
     <h2>Get in touch</h2>
-    <p>I'm looking for student and entry-level roles in networking, cybersecurity and IT infrastructure.</p>
     <a class="mail" href="mailto:HashimKshim@cmail.carleton.ca">HashimKshim@cmail.carleton.ca</a>
   </div>
+  <div class="links">
+    <a href="https://linkedin.com/in/Hashim-Kshim">LinkedIn</a>
+    <a href="https://github.com/HashimKsh">GitHub</a>
+    <a href="resume/">Resume</a>
+  </div>
 </footer>
+
+</div>
 </body>
 </html>
